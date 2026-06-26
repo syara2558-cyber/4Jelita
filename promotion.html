@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promotion | 4 Jelita Fashion Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #fffaf5;
+            color: #3b2f2f;
+        }
+
+        /* PART 1: NAVIGATION BAR */
+        header {
+            width: 100%;
+            background: rgba(255, 247, 238, 0.96);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 18px rgba(74, 48, 32, 0.13);
+        }
+
+        .navbar {
+            max-width: 1250px;
+            margin: auto;
+            padding: 14px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .logo-wrap img {
+            width: 45px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #d8bda3;
+            box-shadow: 0 4px 12px rgba(74, 48, 32, 0.15);
+        }
+
+        .logo-wrap span {
+            font-size: 25px;
+            font-weight: bold;
+            color: #8b5e3c;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a,
+        .dropdown-btn {
+            text-decoration: none;
+            color: #3b2f2f;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active,
+        .dropdown-btn:hover {
+            color: #a66d43;
+        }
+
+        .dropdown-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 32px;
+            left: 0;
+            width: 190px;
+            list-style: none;
+            background: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            z-index: 9999;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 13px 18px;
+            color: #3b2f2f;
+            background: #ffffff;
+            text-decoration: none;
+        }
+
+        .dropdown-menu li a:hover {
+            background: #f4e0cb;
+            color: #8b5e3c;
+        }
+
+        /* PART 2: PROMOTION HERO */
+        .promo-hero {
+            min-height: 62vh;
+            background:
+                linear-gradient(rgba(255, 247, 238, 0.78), rgba(255, 247, 238, 0.96)),
+                url("image/promo.jpg");
+            background-size: cover;
+            background-position: center;
+            padding: 75px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .promo-hero-content {
+            max-width: 1250px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .promo-text {
+            background: rgba(255, 250, 245, 0.84);
+            padding: 42px 38px;
+            border-radius: 30px;
+            box-shadow: 0 10px 28px rgba(74, 48, 32, 0.12);
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-logo {
+            width: 115px;
+            height: 115px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 18px;
+            border: 4px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 25px rgba(74, 48, 32, 0.18);
+        }
+
+        .small-title {
+            color: #8b5e3c;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .promo-text h1 {
+            font-size: 55px;
+            color: #7b4b2a;
+            margin-bottom: 18px;
+            line-height: 1.1;
+        }
+
+        .promo-text p {
+            font-size: 17px;
+            color: #5d4740;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .promo-badge {
+            display: inline-block;
+            background: #8b5e3c;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .promo-video-box {
+            background: white;
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 10px 28px rgba(74, 48, 32, 0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .promo-video-box iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            min-height: 320px;
+            border: none;
+            border-radius: 22px;
+        }
+
+        @media (max-width: 950px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 16px 20px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .dropdown-menu {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .promo-hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .promo-text h1 {
+                font-size: 42px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .logo-wrap span {
+                font-size: 22px;
+            }
+
+            .logo-wrap img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .nav-links a,
+            .dropdown-btn {
+                font-size: 13px;
+            }
+
+            .promo-text {
+                padding: 30px 22px;
+            }
+
+            .promo-text h1 {
+                font-size: 34px;
+            }
+
+            .promo-text p {
+                font-size: 15px;
+            }
+
+            .hero-logo {
+                width: 100px;
+                height: 100px;
+            }
+
+            .promo-video-box {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PART 1: NAVIGATION BAR -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo-wrap">
+                <img src="image/logo.jpeg" alt="4 Jelita Logo">
+                <span>4 Jelita</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="newarrival.html">New Arrival</a></li>
+
+                <li class="dropdown">
+                    <button class="dropdown-btn" onclick="toggleDropdown(event)">
+                        Collection ▾
+                    </button>
+
+                    <ul class="dropdown-menu" id="anggunDropdown">
+                        <li><a href="anggun.html#aura">Aura</a></li>
+                        <li><a href="anggun.html#menawan">Menawan</a></li>
+                        <li><a href="anggun.html#accessories">Accessories</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="promotion.html" class="active">Promotion</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- PART 2: PROMOTION HERO + VIDEO -->
+    <section class="promo-hero">
+        <div class="promo-hero-content">
+            <div class="promo-text">
+                <img src="image/logo.jpeg" alt="4 Jelita Logo" class="hero-logo">
+
+                <p class="small-title">Special Sale</p>
+                <h1>Promotion</h1>
+
+                <p>
+                    Enjoy selected promotion highlights from 4 Jelita. This page shows special sale
+                    items from Aura and Menawan collections for customers to view and explore.
+                </p>
+
+                <span class="promo-badge">Limited Time Offer</span>
+            </div>
+
+            <div class="promo-video-box">
+                <iframe src="https://www.youtube.com/embed/OfHexU_C0Us?rel=0" title="4 Jelita Promotion Video"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+    <!-- PART 3 1/2 CSS: PROMOTION DISPLAY CARDS -->
+    <style>
+        section {
+            max-width: 1250px;
+            margin: auto;
+            padding: 75px 30px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            color: #8b5e3c;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #6f5b52;
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 760px;
+            margin: auto;
+        }
+
+        .promotion-display-section {
+            background: #fff7ee;
+            border-radius: 30px;
+            padding: 55px 35px;
+            box-shadow: 0 8px 25px rgba(74, 48, 32, 0.1);
+        }
+
+        .promotion-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .promotion-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 8px 22px rgba(74, 48, 32, 0.12);
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .promotion-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .sale-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #b85c5c;
+            color: white;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 5;
+        }
+
+        .promotion-card img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .promotion-info {
+            padding: 24px;
+            text-align: center;
+        }
+
+        .promotion-info h3 {
+            color: #3b2f2f;
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .promo-category {
+            color: #8b5e3c;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .promotion-info p {
+            color: #6b5850;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .new-price {
+            color: #8b5e3c;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .old-price {
+            color: #a99a92;
+            text-decoration: line-through;
+            font-size: 14px;
+        }
+
+        .discount-text {
+            display: inline-block;
+            background: #fff1e3;
+            color: #8b5e3c;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .view-btn {
+            display: inline-block;
+            width: 100%;
+            text-decoration: none;
+            background: #8b5e3c;
+            color: white;
+            padding: 13px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .view-btn:hover {
+            background: #6f4529;
+        }
+
+        .promo-note {
+            margin-top: 35px;
+            text-align: center;
+            background: white;
+            border-radius: 22px;
+            padding: 22px;
+            color: #6f5b52;
+            line-height: 1.7;
+            box-shadow: 0 6px 18px rgba(74, 48, 32, 0.08);
+        }
+
+        .promo-note strong {
+            color: #8b5e3c;
+        }
+
+        @media (max-width: 950px) {
+            .promotion-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            section {
+                padding: 55px 20px;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            .promotion-display-section {
+                padding: 35px 20px;
+            }
+
+            .promotion-card img {
+                height: 300px;
+            }
+        }
+    </style>
+    <!-- PART 3 2/2: PROMOTION DISPLAY CARDS -->
+    <section>
+        <div class="section-title">
+            <h2>Special Promotion Items</h2>
+            <p>
+                These products are displayed as promotion highlights for customers to view.
+                Customers can explore the full collection through the buttons below.
+            </p>
+        </div>
+
+        <div class="promotion-display-section">
+            <div class="promotion-grid">
+
+                <!-- PROMOTION 1: MENAWAN -->
+                <div class="promotion-card">
+                    <span class="sale-badge">SALE</span>
+
+                    <img src="image/Teratai1.jpg" alt="Teratai Adult Promotion">
+
+                    <div class="promotion-info">
+                        <h3>Teratai Adult</h3>
+                        <div class="promo-category">Menawan Collection</div>
+
+                        <p>
+                            Elegant Menawan outfit with a graceful design, suitable for special occasions
+                            and modest daily styling.
+                        </p>
+
+                        <div class="price-row">
+                            <span class="new-price">RM129</span>
+                            <span class="old-price">RM189</span>
+                        </div>
+
+                        <span class="discount-text">Save RM60</span>
+
+                        <a href="collection.html#menawan" class="view-btn">
+                            View Menawan Collection
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROMOTION 2: AURA -->
+                <div class="promotion-card">
+                    <span class="sale-badge">SALE</span>
+
+                    <img src="image/mawar.jpg" alt="Mawar Adult Promotion">
+
+                    <div class="promotion-info">
+                        <h3>Mawar Adult</h3>
+                        <div class="promo-category">Aura Collection</div>
+
+                        <p>
+                            A soft and graceful Aura outfit with a sweet appearance for elegant
+                            modest fashion lovers.
+                        </p>
+
+                        <div class="price-row">
+                            <span class="new-price">RM125</span>
+                            <span class="old-price">RM185</span>
+                        </div>
+
+                        <span class="discount-text">Save RM60</span>
+
+                        <a href="collection.html#aura" class="view-btn">
+                            View Aura Collection
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROMOTION 3: AURA -->
+                <div class="promotion-card">
+                    <span class="sale-badge">SALE</span>
+
+                    <img src="image/ka.jpg" alt="Kasturi Adult Promotion">
+
+                    <div class="promotion-info">
+                        <h3>Kasturi Adult</h3>
+                        <div class="promo-category">Aura Collection</div>
+
+                        <p>
+                            Soft and calm modest outfit with a timeless style, perfect for simple
+                            and elegant everyday wear.
+                        </p>
+
+                        <div class="price-row">
+                            <span class="new-price">RM122</span>
+                            <span class="old-price">RM155</span>
+                        </div>
+
+                        <span class="discount-text">Save RM33</span>
+
+                        <a href="collection.html#aura" class="view-btn">
+                            View Aura Collection
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="promo-note">
+                <strong>Promotion Note:</strong>
+                This promotion is available for selected items only and may change based on stock availability.
+            </div>
+        </div>
+    </section>
+    <!-- PART 4 CSS: FOOTER -->
+    <style>
+        footer {
+            background: #3b2f2f;
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+            margin-top: 40px;
+        }
+
+        .footer-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 2px solid #f5d6b6;
+        }
+
+        footer h3 {
+            color: #f5d6b6;
+            margin-bottom: 12px;
+            font-size: 25px;
+        }
+
+        footer p {
+            color: #eee;
+            font-size: 14px;
+            margin-bottom: 7px;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            margin: 18px 0;
+        }
+
+        .footer-links a {
+            color: #f5d6b6;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+    <!-- PART 4: FOOTER -->
+    <footer>
+        <img src="image/logo.jpeg" alt="4 Jelita Logo" class="footer-logo">
+
+        <h3>4 Jelita Fashion Store</h3>
+        <p>Elegant, Modest & Timeless Fashion</p>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="newarrival.html">New Arrival</a>
+            <a href="collection.html#aura">Aura</a>
+            <a href="collection.html#menawan">Menawan</a>
+            <a href="collection.html#accessories">Accessories</a>
+            <a href="promotion.html">Promotion</a>
+        </div>
+
+        <p>Email: 4jelita@gmail.com | Instagram: @4jelita.fashion | WhatsApp: 011-3142 9774</p>
+        <p>© 2026 4 Jelita. All Rights Reserved.</p>
+    </footer>
+
+    <!-- PART 5: JAVASCRIPT -->
+    <script>
+        function toggleDropdown(event) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            const dropdown = document.getElementById("collectionDropdown");
+            dropdown.classList.toggle("show");
+        }
+
+        document.addEventListener("click", function (event) {
+            if (!event.target.closest(".dropdown")) {
+                const dropdowns = document.querySelectorAll(".dropdown-menu");
+
+                dropdowns.forEach(function (menu) {
+                    menu.classList.remove("show");
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

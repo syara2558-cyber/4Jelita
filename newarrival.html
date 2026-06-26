@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Arrival | 4 Jelita Fashion Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #fffaf5;
+            color: #3b2f2f;
+        }
+
+        /* PART 1: NAVIGATION BAR */
+        header {
+            width: 100%;
+            background: rgba(255, 247, 238, 0.96);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 18px rgba(74, 48, 32, 0.13);
+        }
+
+        .navbar {
+            max-width: 1250px;
+            margin: auto;
+            padding: 14px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .logo-wrap img {
+            width: 45px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #d8bda3;
+            box-shadow: 0 4px 12px rgba(74, 48, 32, 0.15);
+        }
+
+        .logo-wrap span {
+            font-size: 25px;
+            font-weight: bold;
+            color: #8b5e3c;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a,
+        .dropdown-btn {
+            text-decoration: none;
+            color: #3b2f2f;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active,
+        .dropdown-btn:hover,
+        .dropdown-btn.active {
+            color: #a66d43;
+        }
+
+        .dropdown-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 32px;
+            left: 0;
+            width: 190px;
+            list-style: none;
+            background: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            z-index: 9999;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 13px 18px;
+            color: #3b2f2f;
+            background: #ffffff;
+            text-decoration: none;
+        }
+
+        .dropdown-menu li a:hover {
+            background: #f4e0cb;
+            color: #8b5e3c;
+        }
+
+        .cart-button {
+            border: none;
+            background: #8b5e3c;
+            color: white;
+            padding: 9px 16px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 13px;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        .cart-button:hover {
+            background: #6f4529;
+        }
+
+        /* PART 2: HERO SECTION */
+        .page-hero {
+            min-height: 58vh;
+            background:
+                linear-gradient(rgba(255, 247, 238, 0.70), rgba(255, 247, 238, 0.93)),
+                url("image/newarrival-banner.jpg");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 70px 25px;
+        }
+
+        .hero-content {
+            max-width: 820px;
+            background: rgba(255, 250, 245, 0.72);
+            padding: 36px 34px;
+            border-radius: 30px;
+            box-shadow: 0 10px 28px rgba(74, 48, 32, 0.12);
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-logo {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(74, 48, 32, 0.18);
+            border: 4px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .small-title {
+            color: #8b5e3c;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .page-hero h1 {
+            font-size: 55px;
+            color: #7b4b2a;
+            margin-bottom: 18px;
+            line-height: 1.1;
+        }
+
+        .page-hero p {
+            font-size: 17px;
+            color: #5d4740;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 950px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 16px 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .page-hero h1 {
+                font-size: 42px;
+            }
+
+            .dropdown-menu {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .logo-wrap span {
+                font-size: 22px;
+            }
+
+            .logo-wrap img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .nav-links a,
+            .dropdown-btn {
+                font-size: 13px;
+            }
+
+            .hero-content {
+                padding: 28px 22px;
+                border-radius: 24px;
+            }
+
+            .hero-logo {
+                width: 100px;
+                height: 100px;
+            }
+
+            .page-hero h1 {
+                font-size: 32px;
+            }
+
+            .page-hero p {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PART 1: NAVIGATION BAR -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo-wrap">
+                <img src="image/logo.jpeg" alt="4 Jelita Logo">
+                <span>4 Jelita</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="newarrival.html" class="active">New Arrival</a></li>
+
+                <li class="dropdown">
+                    <button class="dropdown-btn" onclick="toggleDropdown(event)">
+                        Collection ▾
+                    </button>
+
+                    <ul class="dropdown-menu" id="collectionDropdown">
+                        <li><a href="collection.html#aura">Aura</a></li>
+                        <li><a href="collection.html#menawan">Menawan</a></li>
+                        <li><a href="collection.html#accessories">Accessories</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="promotion.html">Promotion</a></li>
+            </ul>
+
+            <button type="button" class="cart-button" onclick="openCart()">
+                Cart (<span id="cart-count">0</span>)
+            </button>
+        </nav>
+    </header>
+
+    <!-- PART 2: HERO SECTION -->
+    <section class="page-hero">
+        <div class="hero-content">
+            <img src="image/logo.jpeg" alt="4 Jelita Logo" class="hero-logo">
+
+            <p class="small-title">Latest Collection</p>
+            <h1>New Arrival</h1>
+
+            <p>
+                Discover the latest fashion pieces from 4 Jelita. Our new arrival collection
+                brings soft, elegant and modest styles for daily wear and special occasions.
+            </p>
+        </div>
+    </section>
+    <!-- PART 3 CSS -->
+    <style>
+        /* PART 3: NEW ARRIVAL INFO */
+        section {
+            max-width: 1250px;
+            margin: auto;
+            padding: 75px 30px;
+        }
+
+        .info-strip {
+            max-width: 1150px;
+            margin: -35px auto 35px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            position: relative;
+            z-index: 5;
+            padding: 0 30px;
+        }
+
+        .info-box {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(74, 48, 32, 0.13);
+            transition: 0.3s;
+        }
+
+        .info-box:hover {
+            background: #fff7ee;
+            transform: translateY(-5px);
+        }
+
+        .info-box h3 {
+            color: #8b5e3c;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            color: #6b5850;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            color: #8b5e3c;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #6f5b52;
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 780px;
+            margin: auto;
+        }
+
+        @media (max-width: 950px) {
+            .info-strip {
+                grid-template-columns: 1fr;
+                margin: 30px 20px;
+                padding: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            section {
+                padding: 55px 20px;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+
+    <!-- PART 3: NEW ARRIVAL INFO -->
+    <div class="info-strip">
+        <div class="info-box">
+            <h3>Fresh Collection</h3>
+            <p>New fashion pieces added specially for customers who love elegant modest wear.</p>
+        </div>
+
+        <div class="info-box">
+            <h3>Soft & Comfortable</h3>
+            <p>Selected outfits with comfortable material, soft colours and graceful styling.</p>
+        </div>
+
+        <div class="info-box">
+            <h3>Limited Design</h3>
+            <p>Choose your favourite item early before the latest collection sells out.</p>
+        </div>
+    </div>
+    <!-- PART 4 CSS -->
+    <style>
+        /* PART 4: PRODUCT SECTION */
+        .product-section {
+            background: #fff7ee;
+            border-radius: 30px;
+            padding: 55px 35px;
+            box-shadow: 0 8px 25px rgba(74, 48, 32, 0.1);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 28px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 22px rgba(74, 48, 32, 0.12);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #8b5e3c;
+            color: white;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 310px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-info {
+            padding: 22px;
+        }
+
+        .product-info h3 {
+            color: #3b2f2f;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .product-info p {
+            color: #6b5850;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .new-price {
+            color: #8b5e3c;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .old-price {
+            color: #a99a92;
+            text-decoration: line-through;
+            font-size: 14px;
+        }
+
+        .choose-size {
+            color: #3b2f2f;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .size-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .size-list span {
+            border: 1px solid #d8bda3;
+            color: #8b5e3c;
+            padding: 6px 10px;
+            border-radius: 18px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #fffaf5;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .size-list span:hover {
+            background: #f4e0cb;
+        }
+
+        .size-list span.selected {
+            background: #8b5e3c;
+            color: white;
+            border-color: #8b5e3c;
+        }
+
+        .add-cart-btn {
+            width: 100%;
+            border: none;
+            background: #8b5e3c;
+            color: white;
+            padding: 13px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-cart-btn:hover {
+            background: #6f4529;
+        }
+
+        @media (max-width: 600px) {
+            .product-section {
+                padding: 35px 20px;
+            }
+
+            .product-card img {
+                height: 280px;
+            }
+        }
+    </style>
+
+    <!-- PART 4: PRODUCT CARDS -->
+    <section>
+        <div class="section-title">
+            <h2>Our New Arrival</h2>
+            <p>
+                Explore the newest products from 4 Jelita. Please choose your size first,
+                then click Add To Cart.
+            </p>
+        </div>
+
+        <div class="product-section">
+            <div class="product-grid">
+
+                <div class="product-card">
+                    <span class="product-badge">New</span>
+                    <img src="image/soft.jpg" alt="Aura Soft Kurung">
+
+                    <div class="product-info">
+                        <h3>Aura Soft Kurung</h3>
+                        <p>A soft and elegant modest outfit suitable for daily wear and events.</p>
+
+                        <div class="price-row">
+                            <span class="new-price">RM99</span>
+                            <span class="old-price">RM129</span>
+                        </div>
+
+                        <p class="choose-size">Choose Size:</p>
+
+                        <div class="size-list">
+                            <span onclick="selectSize(this)">S</span>
+                            <span onclick="selectSize(this)">M</span>
+                            <span onclick="selectSize(this)">L</span>
+                            <span onclick="selectSize(this)">XL</span>
+                        </div>
+
+                        <button class="add-cart-btn" onclick="addToCart(this, 'Aura Soft Kurung', 99)">
+                            Add To Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <span class="product-badge">New</span>
+                    <img src="image/soft2.jpg" alt="Blush Satin Blouse">
+
+                    <div class="product-info">
+                        <h3>Blush Satin Blouse</h3>
+                        <p>A simple satin blouse with a soft feminine look for casual styling.</p>
+
+                        <div class="price-row">
+                            <span class="new-price">RM59</span>
+                            <span class="old-price">RM79</span>
+                        </div>
+
+                        <p class="choose-size">Choose Size:</p>
+
+                        <div class="size-list">
+                            <span onclick="selectSize(this)">S</span>
+                            <span onclick="selectSize(this)">M</span>
+                            <span onclick="selectSize(this)">L</span>
+                            <span onclick="selectSize(this)">XL</span>
+                        </div>
+
+                        <button class="add-cart-btn" onclick="addToCart(this, 'Blush Satin Blouse', 59)">
+                            Add To Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <span class="product-badge">New</span>
+                    <img src="image/soft3.jpg" alt="Ivory Modest Dress">
+
+                    <div class="product-info">
+                        <h3>Ivory Modest Dress</h3>
+                        <p>An elegant modest dress with a clean and timeless appearance.</p>
+
+                        <div class="price-row">
+                            <span class="new-price">RM119</span>
+                            <span class="old-price">RM149</span>
+                        </div>
+
+                        <p class="choose-size">Choose Size:</p>
+
+                        <div class="size-list">
+                            <span onclick="selectSize(this)">S</span>
+                            <span onclick="selectSize(this)">M</span>
+                            <span onclick="selectSize(this)">L</span>
+                            <span onclick="selectSize(this)">XL</span>
+                        </div>
+
+                        <button class="add-cart-btn" onclick="addToCart(this, 'Ivory Modest Dress', 119)">
+                            Add To Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <span class="product-badge">New</span>
+                    <img src="image/nw.jpg" alt="Elegant Pleated Skirt">
+
+                    <div class="product-info">
+                        <h3>Elegant Pleated Skirt</h3>
+                        <p>A graceful pleated skirt that can be matched with many blouse styles.</p>
+
+                        <div class="price-row">
+                            <span class="new-price">RM69</span>
+                            <span class="old-price">RM89</span>
+                        </div>
+
+                        <p class="choose-size">Choose Size:</p>
+
+                        <div class="size-list">
+                            <span onclick="selectSize(this)">S</span>
+                            <span onclick="selectSize(this)">M</span>
+                            <span onclick="selectSize(this)">L</span>
+                            <span onclick="selectSize(this)">XL</span>
+                        </div>
+
+                        <button class="add-cart-btn" onclick="addToCart(this, 'Elegant Pleated Skirt', 69)">
+                            Add To Cart
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- PART 5 CSS -->
+    <style>
+        /* PART 5: SIZE GUIDE */
+        .size-guide {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 45px 35px;
+            box-shadow: 0 8px 25px rgba(74, 48, 32, 0.12);
+        }
+
+        .size-table-wrap {
+            overflow-x: auto;
+        }
+
+        .size-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 18px;
+            overflow: hidden;
+            margin-top: 25px;
+            min-width: 650px;
+        }
+
+        .size-table th {
+            background: #8b5e3c;
+            color: white;
+            padding: 15px;
+            font-size: 15px;
+        }
+
+        .size-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ead7c5;
+            color: #5d4740;
+            background: #fffaf5;
+        }
+
+        .size-note {
+            margin-top: 18px;
+            color: #6b5850;
+            font-size: 14px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .size-guide {
+                padding: 35px 20px;
+            }
+
+            .size-table th,
+            .size-table td {
+                padding: 12px 8px;
+                font-size: 13px;
+            }
+        }
+    </style>
+
+    <!-- PART 5: SIZE GUIDE -->
+    <section>
+        <div class="section-title">
+            <h2>Size Guide</h2>
+            <p>
+                Please check the size guide before placing your order.
+                This helps customers choose the most suitable size.
+            </p>
+        </div>
+
+        <div class="size-guide">
+            <div class="size-table-wrap">
+                <table class="size-table">
+                    <tr>
+                        <th>Size</th>
+                        <th>Bust</th>
+                        <th>Waist</th>
+                        <th>Hips</th>
+                        <th>Length</th>
+                    </tr>
+
+                    <tr>
+                        <td>S</td>
+                        <td>34 inch</td>
+                        <td>28 inch</td>
+                        <td>36 inch</td>
+                        <td>52 inch</td>
+                    </tr>
+
+                    <tr>
+                        <td>M</td>
+                        <td>36 inch</td>
+                        <td>30 inch</td>
+                        <td>38 inch</td>
+                        <td>53 inch</td>
+                    </tr>
+
+                    <tr>
+                        <td>L</td>
+                        <td>38 inch</td>
+                        <td>32 inch</td>
+                        <td>40 inch</td>
+                        <td>54 inch</td>
+                    </tr>
+
+                    <tr>
+                        <td>XL</td>
+                        <td>40 inch</td>
+                        <td>34 inch</td>
+                        <td>42 inch</td>
+                        <td>55 inch</td>
+                    </tr>
+                </table>
+            </div>
+
+            <p class="size-note">
+                Note: Measurement may be slightly different due to manual measurement.
+                Customers are advised to choose one size bigger for a more comfortable fit.
+            </p>
+        </div>
+    </section>
+    <!-- PART 6 CSS -->
+    <style>
+        /* PART 6: CART SIDEBAR */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.25);
+            z-index: 2500;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+        }
+
+        .cart-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            right: -430px;
+            top: 0;
+            width: 400px;
+            max-width: 92%;
+            height: 100vh;
+            background: white;
+            z-index: 3000;
+            box-shadow: -6px 0 25px rgba(0, 0, 0, 0.22);
+            padding: 25px;
+            transition: 0.4s;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .cart-header h2 {
+            color: #8b5e3c;
+            font-size: 26px;
+        }
+
+        .close-cart {
+            border: none;
+            background: #8b5e3c;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .empty-cart {
+            background: #fffaf5;
+            padding: 25px;
+            border-radius: 18px;
+            text-align: center;
+            color: #6f5b52;
+            line-height: 1.7;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding-bottom: 18px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid #ead7c5;
+        }
+
+        .cart-item img {
+            width: 85px;
+            height: 95px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #fffaf5;
+        }
+
+        .cart-details h4 {
+            font-size: 15px;
+            margin-bottom: 5px;
+            color: #3b2f2f;
+        }
+
+        .cart-size {
+            font-size: 13px;
+            color: #6f5b52;
+            margin-bottom: 6px;
+        }
+
+        .cart-details p {
+            color: #8b5e3c;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .qty-btn {
+            border: none;
+            background: #f1dfcc;
+            padding: 5px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 0 4px;
+            color: #8b5e3c;
+            font-weight: bold;
+        }
+
+        .remove-btn {
+            border: none;
+            background: #b85c5c;
+            color: white;
+            padding: 7px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .remove-btn:hover {
+            background: #984848;
+        }
+
+        .cart-total {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 25px;
+            color: #3b2f2f;
+            display: flex;
+            justify-content: space-between;
+            border-top: 2px solid #ead7c5;
+            padding-top: 20px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            border: none;
+            background: #8b5e3c;
+            color: white;
+            padding: 14px;
+            border-radius: 30px;
+            margin-top: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #6f4529;
+        }
+
+        @media (max-width: 950px) {
+            .cart-sidebar {
+                width: 92%;
+                right: -100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .cart-sidebar {
+                padding: 22px;
+            }
+
+            .cart-item {
+                gap: 12px;
+            }
+
+            .cart-item img {
+                width: 75px;
+                height: 88px;
+            }
+        }
+    </style>
+
+    <!-- PART 6: CART SIDEBAR -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" onclick="closeCart()">X</button>
+        </div>
+
+        <div id="cart-items">
+            <div class="empty-cart">
+                Your cart is still empty. Choose a size, then click Add To Cart.
+            </div>
+        </div>
+
+        <div class="cart-total">
+            <span>Total:</span>
+            <span>RM<span id="cart-total">0.00</span></span>
+        </div>
+
+        <button class="checkout-btn" onclick="checkout()">
+            Checkout via WhatsApp
+        </button>
+    </div>
+    <!-- PART 7 CSS -->
+    <style>
+        /* PART 7: FOOTER */
+        footer {
+            background: #3b2f2f;
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+            margin-top: 40px;
+        }
+
+        .footer-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 2px solid #f5d6b6;
+        }
+
+        footer h3 {
+            color: #f5d6b6;
+            margin-bottom: 12px;
+            font-size: 25px;
+        }
+
+        footer p {
+            color: #eee;
+            font-size: 14px;
+            margin-bottom: 7px;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            margin: 18px 0;
+        }
+
+        .footer-links a {
+            color: #f5d6b6;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+    <!-- PART 7: FOOTER -->
+    <footer>
+        <img src="image/logo.jpeg" alt="4 Jelita Logo" class="footer-logo">
+
+        <h3>4 Jelita Fashion Store</h3>
+        <p>Elegant, Modest & Timeless Fashion</p>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="newarrival.html">New Arrival</a>
+            <a href="collection.html#aura">Aura</a>
+            <a href="collection.html#menawan">Menawan</a>
+            <a href="collection.html#accessories">Accessories</a>
+            <a href="promotion.html">Promotion</a>
+        </div>
+
+        <p>Email: 4jelita@gmail.com | Instagram: @4jelita.fashion | WhatsApp: 011-3142 9774</p>
+        <p>© 2026 4 Jelita. All Rights Reserved.</p>
+    </footer>
+
+    <!-- PART 8: JAVASCRIPT -->
+    <script>
+        function toggleDropdown(event) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            const dropdown = document.getElementById("collectionDropdown");
+            dropdown.classList.toggle("show");
+        }
+
+        document.addEventListener("click", function (event) {
+            if (!event.target.closest(".dropdown")) {
+                const dropdowns = document.querySelectorAll(".dropdown-menu");
+
+                dropdowns.forEach(function (menu) {
+                    menu.classList.remove("show");
+                });
+            }
+        });
+
+        let cart = [];
+
+        function openCart() {
+            document.getElementById("cart-sidebar").classList.add("active");
+            document.getElementById("cartOverlay").classList.add("active");
+        }
+
+        function closeCart() {
+            document.getElementById("cart-sidebar").classList.remove("active");
+            document.getElementById("cartOverlay").classList.remove("active");
+        }
+
+        function selectSize(sizeButton) {
+            const sizeList = sizeButton.parentElement;
+            const allSizes = sizeList.querySelectorAll("span");
+
+            allSizes.forEach(function (size) {
+                size.classList.remove("selected");
+            });
+
+            sizeButton.classList.add("selected");
+        }
+
+        function addToCart(button, productName, productPrice) {
+            const productCard = button.closest(".product-card");
+            const selectedSize = productCard.querySelector(".size-list span.selected");
+            const productImage = productCard.querySelector("img").getAttribute("src");
+
+            if (!selectedSize) {
+                alert("Please choose your size first.");
+                return;
+            }
+
+            const size = selectedSize.innerText;
+
+            const existingItem = cart.find(function (item) {
+                return item.name === productName && item.size === size;
+            });
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    name: productName,
+                    price: productPrice,
+                    size: size,
+                    image: productImage,
+                    quantity: 1
+                });
+            }
+
+            updateCart();
+            openCart();
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById("cart-items");
+            const cartCount = document.getElementById("cart-count");
+            const cartTotal = document.getElementById("cart-total");
+
+            cartItems.innerHTML = "";
+
+            let total = 0;
+            let count = 0;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                                                <div class="empty-cart">
+                                                    Your cart is still empty. Choose a size, then click Add To Cart.
+                                                </div>
+                                            `;
+            }
+
+            cart.forEach(function (item, index) {
+                let itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                count += item.quantity;
+
+                cartItems.innerHTML += `
+                                                <div class="cart-item">
+                                                    <img src="${item.image}" alt="${item.name}">
+                            
+                                                    <div class="cart-details">
+                                                        <h4>${item.name}</h4>
+                                                        <div class="cart-size">Size: ${item.size}</div>
+                                                        <p>RM${item.price.toFixed(2)}</p>
+                            
+                                                        <button class="qty-btn" onclick="decreaseQuantity(${index})">-</button>
+                                                        <span>${item.quantity}</span>
+                                                        <button class="qty-btn" onclick="increaseQuantity(${index})">+</button>
+                            
+                                                        <br>
+                                                        <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+                                                    </div>
+                                                </div>
+                                            `;
+            });
+
+            cartCount.innerText = count;
+            cartTotal.innerText = total.toFixed(2);
+        }
+
+        function increaseQuantity(index) {
+            cart[index].quantity++;
+            updateCart();
+        }
+
+        function decreaseQuantity(index) {
+            if (cart[index].quantity > 1) {
+                cart[index].quantity--;
+            } else {
+                cart.splice(index, 1);
+            }
+
+            updateCart();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Your cart is still empty.");
+                return;
+            }
+
+            let message = "Hello 4 Jelita, I want to order:\n\n";
+            let total = 0;
+
+            cart.forEach(function (item) {
+                let itemTotal = item.price * item.quantity;
+
+                message += "- " + item.name +
+                    " | Size: " + item.size +
+                    " | Qty: " + item.quantity +
+                    " = RM" + itemTotal.toFixed(2) + "\n";
+
+                total += itemTotal;
+            });
+
+            message += "\nTotal: RM" + total.toFixed(2);
+
+            let phoneNumber = "601131429774";
+            let whatsappURL = "https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(message);
+
+            window.open(whatsappURL, "_blank");
+        }
+    </script>
+
+</body>
+
+</html>

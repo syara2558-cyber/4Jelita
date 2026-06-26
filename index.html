@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4 Jelita Fashion Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #fffaf5;
+            color: #3b2f2f;
+        }
+
+        /* PART 1: NAVIGATION BAR */
+        header {
+            width: 100%;
+            background: rgba(255, 247, 238, 0.96);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 18px rgba(74, 48, 32, 0.13);
+        }
+
+        .navbar {
+            max-width: 1250px;
+            margin: auto;
+            padding: 14px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .logo-wrap img {
+            width: 45px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #d8bda3;
+            box-shadow: 0 4px 12px rgba(74, 48, 32, 0.15);
+        }
+
+        .logo-wrap span {
+            font-size: 25px;
+            font-weight: bold;
+            color: #8b5e3c;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a,
+        .dropdown-btn {
+            text-decoration: none;
+            color: #3b2f2f;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active,
+        .dropdown-btn:hover {
+            color: #a66d43;
+        }
+
+        .dropdown-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 32px;
+            left: 0;
+            width: 190px;
+            list-style: none;
+            background: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            z-index: 9999;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 13px 18px;
+            color: #3b2f2f;
+            background: #ffffff;
+            text-decoration: none;
+        }
+
+        .dropdown-menu li a:hover {
+            background: #f4e0cb;
+            color: #8b5e3c;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .shop-now-btn,
+        .cart-button {
+            border: none;
+            text-decoration: none;
+            background: #8b5e3c;
+            color: white;
+            padding: 9px 16px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .shop-now-btn:hover,
+        .cart-button:hover {
+            background: #6f4529;
+        }
+
+        .cart-button {
+            white-space: nowrap;
+        }
+
+        /* PART 2: HERO SECTION */
+        .hero {
+            min-height: 82vh;
+            background:
+                linear-gradient(rgba(255, 247, 238, 0.72), rgba(255, 247, 238, 0.94)),
+                url("image/fashion-banner.jpg");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 25px;
+        }
+
+        .hero-content {
+            max-width: 820px;
+            background: rgba(255, 250, 245, 0.72);
+            padding: 38px 35px;
+            border-radius: 30px;
+            box-shadow: 0 10px 28px rgba(74, 48, 32, 0.12);
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-logo {
+            width: 125px;
+            height: 125px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(74, 48, 32, 0.18);
+            border: 4px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .small-title {
+            font-size: 15px;
+            color: #8b5e3c;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            color: #7b4b2a;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #5d4740;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons a {
+            text-decoration: none;
+            padding: 14px 30px;
+            display: inline-block;
+            border-radius: 30px;
+            margin: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-main {
+            background: #8b5e3c;
+            color: white;
+        }
+
+        .btn-main:hover {
+            background: #6f4529;
+        }
+
+        .btn-outline {
+            border: 2px solid #8b5e3c;
+            color: #8b5e3c;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: #8b5e3c;
+            color: white;
+        }
+
+        @media (max-width: 950px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 16px 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .nav-actions {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .hero {
+                min-height: 75vh;
+                padding: 50px 20px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .dropdown-menu {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .logo-wrap span {
+                font-size: 22px;
+            }
+
+            .logo-wrap img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .nav-links a,
+            .dropdown-btn {
+                font-size: 13px;
+            }
+
+            .hero-content {
+                padding: 28px 22px;
+                border-radius: 24px;
+            }
+
+            .hero-logo {
+                width: 105px;
+                height: 105px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .hero-buttons a {
+                padding: 12px 22px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PART 1: NAVIGATION BAR -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo-wrap">
+                <img src="image/logo.jpeg" alt="4 Jelita Logo">
+                <span>4 Jelita</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="newarrival.html">New Arrival</a></li>
+
+                <li class="dropdown">
+                    <button class="dropdown-btn" onclick="toggleDropdown(event)">
+                        Collection ▾
+                    </button>
+
+                    <ul class="dropdown-menu" id="collectionDropdown">
+                        <li><a href="collection.html#aura">Aura</a></li>
+                        <li><a href="collection.html#menawan">Menawan</a></li>
+                        <li><a href="collection.html#accessories">Accessories</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="promotion.html">Promotion</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="newarrival.html" class="shop-now-btn">Shop Now</a>
+
+                <button class="cart-button" onclick="openCart()">
+                    Cart (<span id="cart-count">0</span>)
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- PART 2: HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <img src="image/logo.jpeg" alt="4 Jelita Logo" class="hero-logo">
+
+            <p class="small-title">Fashion Boutique</p>
+            <h1>Elegant, Modest & Timeless Fashion</h1>
+
+            <p>
+                Discover beautiful fashion pieces from 4 Jelita. Our collection is created for women
+                who love soft, stylish and graceful outfits for daily wear and special occasions.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="newarrival.html" class="btn-main">Shop New Arrival</a>
+                <a href="promotion.html" class="btn-outline">View Promotion</a>
+            </div>
+        </div>
+    </section>
+    <!-- PART 3 & PART 4 CSS -->
+    <style>
+        /* PART 3: FEATURE BAR */
+        .feature-bar {
+            max-width: 1150px;
+            margin: -35px auto 40px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 8px 25px rgba(74, 48, 32, 0.15);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 25px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 14px;
+            border-radius: 18px;
+            transition: 0.3s;
+        }
+
+        .feature-box:hover {
+            background: #fff7ee;
+            transform: translateY(-5px);
+        }
+
+        .feature-box h3 {
+            color: #8b5e3c;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .feature-box p {
+            color: #6b5850;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* GENERAL SECTION */
+        section {
+            max-width: 1250px;
+            margin: auto;
+            padding: 75px 30px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            color: #8b5e3c;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #6f5b52;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* PART 4: AMBASSADOR SLIDESHOW */
+        .arrival-preview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .arrival-text h2 {
+            font-size: 40px;
+            color: #8b5e3c;
+            margin-bottom: 18px;
+        }
+
+        .arrival-text p {
+            color: #5d4740;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+
+        .arrival-text ul {
+            margin: 0 0 28px 18px;
+            color: #5d4740;
+            line-height: 1.8;
+        }
+
+        .arrival-text li {
+            margin-bottom: 6px;
+        }
+
+        .shop-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #8b5e3c;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .shop-btn:hover {
+            background: #6f4529;
+        }
+
+        .slideshow {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(74, 48, 32, 0.2);
+            background: #f4e0cb;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-label {
+            position: absolute;
+            left: 25px;
+            bottom: 25px;
+            background: rgba(255, 247, 238, 0.92);
+            padding: 18px 22px;
+            border-radius: 18px;
+            z-index: 3;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+            max-width: 70%;
+        }
+
+        .slide-label h3 {
+            color: #8b5e3c;
+            margin-bottom: 5px;
+        }
+
+        .slide-label p {
+            color: #5d4740;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .dots {
+            position: absolute;
+            right: 25px;
+            bottom: 30px;
+            display: flex;
+            gap: 8px;
+            z-index: 4;
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.65);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .dot.active {
+            background: #8b5e3c;
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 950px) {
+            .feature-bar {
+                grid-template-columns: 1fr;
+                margin: 25px 20px;
+            }
+
+            .arrival-preview {
+                grid-template-columns: 1fr;
+            }
+
+            .slideshow {
+                height: 390px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            section {
+                padding: 55px 20px;
+            }
+
+            .section-title h2,
+            .arrival-text h2 {
+                font-size: 30px;
+            }
+
+            .slideshow {
+                height: 320px;
+            }
+
+            .slide-label {
+                left: 15px;
+                bottom: 15px;
+                padding: 14px 16px;
+                max-width: 72%;
+            }
+
+            .slide-label h3 {
+                font-size: 16px;
+            }
+
+            .slide-label p {
+                font-size: 12px;
+            }
+
+            .dots {
+                right: 18px;
+                bottom: 20px;
+            }
+        }
+    </style>
+
+    <!-- PART 3: FEATURE BAR -->
+    <div class="feature-bar">
+        <div class="feature-box">
+            <h3>Premium Quality</h3>
+            <p>Comfortable and stylish fashion pieces selected for daily and elegant wear.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>Modest Style</h3>
+            <p>Designed with graceful, feminine and modest fashion concepts.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>Easy Shopping</h3>
+            <p>Browse collections easily and choose your favourite fashion items online.</p>
+        </div>
+    </div>
+
+    <!-- PART 4: AMBASSADOR SLIDESHOW -->
+    <section id="ambassador-look">
+        <div class="arrival-preview">
+            <div class="arrival-text">
+                <p class="small-title">Duta 4 Jelita</p>
+                <h2>Styled by Our Ambassadors</h2>
+
+                <p>
+                    See how our ambassadors style 4 Jelita outfits in real looks.
+                    This slideshow helps customers imagine how the products can be worn
+                    for daily wear, special events and elegant modest fashion moments.
+                </p>
+
+                <ul>
+                    <li>Real outfit inspiration from our ambassadors</li>
+                    <li>Shows how the products look when worn</li>
+                    <li>Helps customers choose their favourite style easily</li>
+                </ul>
+
+                <a href="collection.html" class="shop-btn">Shop The Look</a>
+            </div>
+
+            <div class="slideshow">
+                <img src="image/duta1.jpg" class="slide active" alt="Duta wearing Aura Collection"
+                    data-title="Aura Collection" data-desc="Soft and graceful look styled by our ambassador.">
+
+                <img src="image/duta2.jpg" class="slide" alt="Duta wearing Menawan Collection"
+                    data-title="Menawan Collection" data-desc="Elegant outfit inspiration for a charming modest style.">
+
+                <img src="image/duta3.jpg" class="slide" alt="Duta wearing headscarf" data-title="Headscarf Styling"
+                    data-desc="Beautiful headscarf style to complete your outfit.">
+
+                <img src="image/duta4.jpg" class="slide" alt="Duta wearing promotion look" data-title="Promotion Look"
+                    data-desc="Special offer outfit styled beautifully for a graceful look.">
+
+                <img src="image/duta5.jpg" class="slide" alt="Duta wearing complete outfit"
+                    data-title="Complete 4 Jelita Look"
+                    data-desc="A complete modest fashion look with outfit and accessories.">
+
+                <div class="slide-label">
+                    <h3 id="slideTitle">Aura Collection</h3>
+                    <p id="slideDesc">Soft and graceful look styled by our ambassador.</p>
+                </div>
+
+                <div class="dots">
+                    <span class="dot active" onclick="currentSlide(0)"></span>
+                    <span class="dot" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                    <span class="dot" onclick="currentSlide(3)"></span>
+                    <span class="dot" onclick="currentSlide(4)"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- PART 5 UNTIL END CSS -->
+    <style>
+        /* PART 5: SHOP CATEGORY CARDS */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 28px;
+        }
+
+        .category-card {
+            position: relative;
+            height: 340px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(74, 48, 32, 0.14);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: 0.4s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .category-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(59, 47, 47, 0.72), rgba(59, 47, 47, 0.05));
+            display: flex;
+            align-items: flex-end;
+            padding: 25px;
+        }
+
+        .category-overlay h3 {
+            color: white;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .category-overlay p {
+            color: #f8e5d1;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .category-overlay a {
+            color: white;
+            text-decoration: none;
+            border: 1px solid white;
+            padding: 9px 18px;
+            border-radius: 25px;
+            font-size: 14px;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .category-overlay a:hover {
+            background: white;
+            color: #8b5e3c;
+        }
+
+        /* PART 6: CUSTOMER REVIEWS */
+        .review-section {
+            background: #fff7ee;
+            border-radius: 30px;
+            padding: 60px 35px;
+            box-shadow: 0 8px 25px rgba(74, 48, 32, 0.1);
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 28px;
+            border-radius: 22px;
+            box-shadow: 0 8px 22px rgba(74, 48, 32, 0.12);
+            transition: 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .review-stars {
+            color: #d6a354;
+            font-size: 18px;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        .review-card p {
+            color: #5d4740;
+            line-height: 1.7;
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        .review-name {
+            color: #8b5e3c;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .review-product {
+            color: #8b5e3c;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        /* TIKTOK VIDEO ONLY */
+        .tiktok-only-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+        }
+
+        .tiktok-only-section blockquote {
+            margin: auto;
+        }
+
+        /* PART 7: PROMOTION */
+        .promo {
+            background:
+                linear-gradient(rgba(139, 94, 60, 0.78), rgba(139, 94, 60, 0.78)),
+                url("image/promo.jpg");
+            background-size: cover;
+            background-position: center;
+            border-radius: 30px;
+            text-align: center;
+            color: white;
+            padding: 70px 30px;
+            box-shadow: 0 10px 28px rgba(74, 48, 32, 0.18);
+        }
+
+        .promo h2 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .promo p {
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        .promo a {
+            text-decoration: none;
+            background: white;
+            color: #8b5e3c;
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .promo a:hover {
+            background: #f4e0cb;
+        }
+
+        /* PART 8: CART SIDEBAR */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.25);
+            z-index: 2500;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+        }
+
+        .cart-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            right: -430px;
+            top: 0;
+            width: 400px;
+            max-width: 92%;
+            height: 100vh;
+            background: white;
+            z-index: 3000;
+            box-shadow: -6px 0 25px rgba(0, 0, 0, 0.22);
+            padding: 25px;
+            transition: 0.4s;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .cart-header h2 {
+            color: #8b5e3c;
+            font-size: 26px;
+        }
+
+        .close-cart {
+            border: none;
+            background: #8b5e3c;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .empty-cart {
+            background: #fffaf5;
+            padding: 25px;
+            border-radius: 18px;
+            text-align: center;
+            color: #6f5b52;
+            line-height: 1.7;
+        }
+
+        .cart-total {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 25px;
+            color: #3b2f2f;
+            display: flex;
+            justify-content: space-between;
+            border-top: 2px solid #ead7c5;
+            padding-top: 20px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            border: none;
+            background: #8b5e3c;
+            color: white;
+            padding: 14px;
+            border-radius: 30px;
+            margin-top: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #6f4529;
+        }
+
+        /* PART 9: FOOTER */
+        footer {
+            background: #3b2f2f;
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+            margin-top: 40px;
+        }
+
+        .footer-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 2px solid #f5d6b6;
+        }
+
+        footer h3 {
+            color: #f5d6b6;
+            margin-bottom: 12px;
+            font-size: 25px;
+        }
+
+        footer p {
+            color: #eee;
+            font-size: 14px;
+            margin-bottom: 7px;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            margin: 18px 0;
+        }
+
+        .footer-links a {
+            color: #f5d6b6;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 950px) {
+            .cart-sidebar {
+                width: 92%;
+                right: -100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .promo h2 {
+                font-size: 30px;
+            }
+
+            .review-section {
+                padding: 35px 20px;
+            }
+
+            .cart-sidebar {
+                padding: 22px;
+            }
+        }
+    </style>
+
+    <!-- PART 5: SHOP CATEGORIES -->
+    <section>
+        <div class="section-title">
+            <h2>Shop By Category</h2>
+            <p>Choose your favourite section and explore fashion items that match your style.</p>
+        </div>
+
+        <div class="category-grid">
+            <div class="category-card">
+                <img src="image/nw.jpg" alt="New Arrival">
+
+                <div class="category-overlay">
+                    <div>
+                        <h3>New Arrival</h3>
+                        <p>Fresh fashion pieces newly added to our store.</p>
+                        <a href="newarrival.html">View More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <img src="image/sc.jpg" alt="Shop All">
+
+                <div class="category-overlay">
+                    <div>
+                        <h3>Shop All</h3>
+                        <p>Browse all outfits, headscarves, heels and accessories.</p>
+                        <a href="shopall.html">View More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <img src="image/in1.jpg" alt="Accessories">
+
+                <div class="category-overlay">
+                    <div>
+                        <h3>Accessories</h3>
+                        <p>Complete your look with elegant headscarves and heels.</p>
+                        <a href="accessories.html">View More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <img src="image/promo.jpg" alt="Promotion">
+
+                <div class="category-overlay">
+                    <div>
+                        <h3>Promotion</h3>
+                        <p>Enjoy special offers and selected fashion deals from 4 Jelita.</p>
+                        <a href="promotion.html">View More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PART 6: COLLECTION PREVIEW -->
+    <section>
+        <div class="section-title">
+            <h2>Collection</h2>
+            <p>Explore Aura and Menawan collections for different elegant styles.</p>
+        </div>
+
+        <div class="category-grid">
+            <div class="category-card">
+                <img src="image/aura2.jpg" alt="Aura Collection">
+
+                <div class="category-overlay">
+                    <div>
+                        <h3>Aura</h3>
+                        <p>Soft, calm and classy pieces for a graceful everyday look.</p>
+                        <a href="anggun.html#aura">View Aura</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <img src="image/mwn.jpg" alt="Menawan Collection">
+
+                <div class="category-overlay">
+                    <div>
+                        <h3>Menawan</h3>
+                        <p>Elegant and charming styles for a more confident appearance.</p>
+                        <a href="anggun.html#menawan">View Menawan</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PART 7: CUSTOMER REVIEWS -->
+    <section>
+        <div class="section-title">
+            <h2>Customer Reviews</h2>
+            <p>See what our customers say about 4 Jelita products, quality and service.</p>
+        </div>
+
+        <div class="review-section">
+            <div class="review-grid">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p>
+                        The outfit is very comfortable and the design looks elegant.
+                        I love how it gives a soft and modest look.
+                    </p>
+                    <div class="review-name">Nur Aina</div>
+                    <div class="review-product">Purchased: Aura Collection</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p>
+                        The fabric quality is good and the colour looks beautiful.
+                        It is suitable for both daily wear and special occasions.
+                    </p>
+                    <div class="review-name">Syafiqah</div>
+                    <div class="review-product">Purchased: Menawan Collection</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★☆</div>
+                    <p>
+                        The headscarf is soft, easy to style and matches well with many outfits.
+                        I would buy again in another colour.
+                    </p>
+                    <div class="review-name">Amirah</div>
+                    <div class="review-product">Purchased: Premium Satin Shawl</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p>
+                        The promotion price is worth it and the product still looks exclusive.
+                        The packaging is also neat and beautiful.
+                    </p>
+                    <div class="review-name">Hana</div>
+                    <div class="review-product">Purchased: Promotion Item</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PART 8: TIKTOK VIDEO REVIEW ONLY -->
+    <section class="tiktok-only-section">
+        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@tyla.zee/video/7616306342743051540"
+            data-video-id="7616306342743051540" style="max-width: 605px; min-width: 325px;">
+            <section></section>
+        </blockquote>
+    </section>
+
+    <!-- PART 9: PROMOTION SECTION -->
+    <section>
+        <div class="promo">
+            <h2>Special Promotion For You</h2>
+
+            <p>
+                Enjoy selected fashion deals from 4 Jelita. Discover elegant outfits and accessories
+                at special prices for a limited time.
+            </p>
+
+            <a href="promotion.html">View Promotion</a>
+        </div>
+    </section>
+
+    <!-- PART 10: CART SIDEBAR -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" onclick="closeCart()">X</button>
+        </div>
+
+        <div id="cart-items">
+            <div class="empty-cart">
+                Your cart is empty. Please go to Shop All or New Arrival to add products.
+            </div>
+        </div>
+
+        <div class="cart-total">
+            <span>Total:</span>
+            <span>RM<span id="cart-total">0.00</span></span>
+        </div>
+
+        <button class="checkout-btn" onclick="checkout()">
+            Checkout via WhatsApp
+        </button>
+    </div>
+
+    <!-- PART 11: FOOTER -->
+    <footer>
+        <img src="image/logo.jpeg" alt="4 Jelita Logo" class="footer-logo">
+
+        <h3>4 Jelita Fashion Store</h3>
+        <p>Elegant, Modest & Timeless Fashion</p>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="newarrival.html">New Arrival</a>
+            <a href="collection.html#aura">Aura</a>
+            <a href="collection.html#menawan">Menawan</a>
+            <a href="collection.html#accessories">Accessories</a>
+            <a href="promotion.html">Promotion</a>
+        </div>
+
+        <p>Email: 4jelita@gmail.com | Instagram: @4jelita.fashion | WhatsApp: 011-3142 9774</p>
+        <p>© 2026 4 Jelita. All Rights Reserved.</p>
+    </footer>
+
+    <!-- PART 12: JAVASCRIPT -->
+    <script>
+        function toggleDropdown(event) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            const dropdown = document.getElementById("collectionDropdown");
+            dropdown.classList.toggle("show");
+        }
+
+        document.addEventListener("click", function (event) {
+            if (!event.target.closest(".dropdown")) {
+                const dropdowns = document.querySelectorAll(".dropdown-menu");
+
+                dropdowns.forEach(function (menu) {
+                    menu.classList.remove("show");
+                });
+            }
+        });
+
+        function openCart() {
+            document.getElementById("cart-sidebar").classList.add("active");
+            document.getElementById("cartOverlay").classList.add("active");
+        }
+
+        function closeCart() {
+            document.getElementById("cart-sidebar").classList.remove("active");
+            document.getElementById("cartOverlay").classList.remove("active");
+        }
+
+        function checkout() {
+            alert("Your cart is empty. Please add products from Shop All, New Arrival or Accessories page.");
+        }
+
+        let slideIndex = 0;
+        const slides = document.querySelectorAll(".slide");
+        const dots = document.querySelectorAll(".dot");
+        const slideTitle = document.getElementById("slideTitle");
+        const slideDesc = document.getElementById("slideDesc");
+
+        function showSlide(index) {
+            slides.forEach(function (slide) {
+                slide.classList.remove("active");
+            });
+
+            dots.forEach(function (dot) {
+                dot.classList.remove("active");
+            });
+
+            slides[index].classList.add("active");
+            dots[index].classList.add("active");
+
+            slideTitle.innerText = slides[index].getAttribute("data-title");
+            slideDesc.innerText = slides[index].getAttribute("data-desc");
+        }
+
+        function nextSlide() {
+            slideIndex++;
+
+            if (slideIndex >= slides.length) {
+                slideIndex = 0;
+            }
+
+            showSlide(slideIndex);
+        }
+
+        function currentSlide(index) {
+            slideIndex = index;
+            showSlide(slideIndex);
+        }
+
+        setInterval(nextSlide, 3000);
+    </script>
+
+    <script async src="https://www.tiktok.com/embed.js"></script>
+
+</body>
+
+</html>
